@@ -61,3 +61,7 @@ aspire.config.json
 .gemini/
 scratch/
 Prism.PythonService/_scratch_*
+
+# Third-party eval PDFs: fetched on demand, see docs/PAPERS.md
+docs/research_papers/*.pdf
+docs/research_papers/*.part

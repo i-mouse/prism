@@ -1,0 +1,124 @@
+{
+  "papers": [
+    {
+      "filename": "2610.10590v1.pdf",
+      "arxiv_id": "2610.10590",
+      "version": "v1",
+      "sha256": "57c54f3e0f7ff2b60e0c427d1f12c533c270a368d1ffbb74561796c98be28e1c",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.10871v1.pdf",
+      "arxiv_id": "2610.10871",
+      "version": "v1",
+      "sha256": "cf251ab4f08d31b555af41214038c8da181c50cbd7f33c74c3cb495a71d455c5",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.11132v1.pdf",
+      "arxiv_id": "2610.11132",
+      "version": "v1",
+      "sha256": "b946a45229a50663fd17c9fea249510ebc5919f710a63ff7ab78806129b8a928",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.11135v1.pdf",
+      "arxiv_id": "2610.11135",
+      "version": "v1",
+      "sha256": "daafc8cbc5025756edce1b5886fc673f50f04432490fa8973117b0121d670889",
+      "licence": "CC-BY-NC-SA-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.11291v1.pdf",
+      "arxiv_id": "2610.11291",
+      "version": "v1",
+      "sha256": "4c7d5b6e8b1aeb2928e6f7e564d0b665c2d32d2a2897578645d2c89d2ae28c68",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.11312v1.pdf",
+      "arxiv_id": "2610.11312",
+      "version": "v1",
+      "sha256": "af4898a093b1eaf518a0e4b54841af9ae3231d04ec7d2fb917921862f90f9edb",
+      "licence": "arXiv-nonexclusive-1.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.11519v1.pdf",
+      "arxiv_id": "2610.11519",
+      "version": "v1",
+      "sha256": "ef065805c7f55bc0f62bf855877d50a475ae2f4167b9aca7e719e4e43404ea80",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.12114v1.pdf",
+      "arxiv_id": "2610.12114",
+      "version": "v1",
+      "sha256": "d5df24079afcfb2e0d13fbeaa0832371873d0eca042aea8731af070aa6fb8e49",
+      "licence": "arXiv-nonexclusive-1.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.12124v1.pdf",
+      "arxiv_id": "2610.12124",
+      "version": "v1",
+      "sha256": "af67d571046eed321621b072fa81b0bd04cd9cb13954db450040eee32b3d4f9b",
+      "licence": "arXiv-nonexclusive-1.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.12168v1.pdf",
+      "arxiv_id": "2610.12168",
+      "version": "v1",
+      "sha256": "0daa369e5876153748c0804025cf93429df6d69fcc698b9edf3f839f75a66bb8",
+      "licence": "arXiv-nonexclusive-1.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.12176v1.pdf",
+      "arxiv_id": "2610.12176",
+      "version": "v1",
+      "sha256": "9018fa312c4dac659426fab2b304357593f5f4ad7886d73589f34dd06012f282",
+      "licence": "CC-BY-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "2610.12375v1.pdf",
+      "arxiv_id": "2610.12375",
+      "version": "v1",
+      "sha256": "be7545815b5ea7f6845361a37b618de7dfd68ed677ba570e69cea224bcea5b23",
+      "licence": "CC-BY-NC-ND-4.0",
+      "set": "dev"
+    },
+    {
+      "filename": "cot.pdf",
+      "arxiv_id": "2201.11903",
+      "version": "v6",
+      "sha256": "7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+      "licence": "CC-BY-4.0",
+      "set": "golden"
+    },
+    {
+      "filename": "react.pdf",
+      "arxiv_id": "2210.03629",
+      "version": "v3",
+      "sha256": "f285b0971ae4a790e402fb93966bed3adde2cf0a04977d08b2b40d6ab0cace69",
+      "licence": "CC-BY-4.0",
+      "set": "golden"
+    },
+    {
+      "filename": "reflexion.pdf",
+      "arxiv_id": "2303.11366",
+      "version": "v4",
+      "sha256": "6059b6f89fea9959bd3dab553fbb97756a3dfb1b15e3cbab2fbf3ab6664333bd",
+      "licence": "CC-BY-4.0",
+      "set": "golden"
+    }
+  ]
+}

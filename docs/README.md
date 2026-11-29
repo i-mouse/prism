@@ -23,7 +23,7 @@ Start with the [main README](../README.md), then the [engineering report](PRISM_
 |---|---|
 | evals/ | Eval sets, frozen run outputs, scores and manifests; map in [evals/README.md](evals/README.md) |
 | dev_labels/ | Hand-written label drafts for the 12 dev papers |
-| research_papers/ | PDFs used in the evals (third-party; see decisions.md 2026-11-21) |
+| research_papers/ | Eval PDFs, not in git (third-party); fetch them with scripts/fetch_papers.py, see [PAPERS.md](PAPERS.md) |
 
 Raw model outputs that contain paper text are kept outside the repo; their sha256 hashes are committed (for example evals/testb_2026-11-19/manifest.json).
 
