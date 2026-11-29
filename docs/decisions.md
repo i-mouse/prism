@@ -5448,3 +5448,9 @@ Money record (Nitin's billing screenshots, 2026-11-23 ~13:30 IST)
 - GCP Free Credit: INR 22,491.07 left of 28,693.88; expires 2026-11-26;
   no more Vertex runs planned, so this is the expected final balance.
 - AI Studio November: INR 1,302.51 of the INR 1,500 cap used.
+
+## Research PDFs removed from HEAD; fetch-and-verify script - 2026-11-29
+**Context:** The 15 dev and golden PDFs (18.1 MB) in docs/research_papers are third-party. Licences checked on each arXiv abs page on 2026-11-29: 9 CC BY 4.0, 4 arXiv non-exclusive licence (2610.11312, 2610.12114, 2610.12124, 2610.12168), 1 CC BY-NC-SA 4.0 (2610.11135), 1 CC BY-NC-ND 4.0 (2610.12375). The arXiv non-exclusive licence gives no right to redistribute. On 2026-11-29 all 15 local files matched the existing sha256 pins.
+**Decision:** Remove all 15 from HEAD (git rm --cached; local copies kept) and gitignore docs/research_papers/*.pdf. Prism.PythonService/scripts/papers_manifest.json pins arXiv id, version, file name, sha256 (same values as the existing pins) and licence. scripts/fetch_papers.py downloads arxiv.org/pdf/<id><version> one at a time with at least 3 s between requests, verifies sha256 and never overwrites a mismatched file. CI restores the PDFs from actions/cache keyed on the manifest, else fetches them, before the test steps.
+**Alternatives:** Keep the 9 CC BY papers with attribution - rejected: two rules to maintain, and the NC papers' fit with a public hiring portfolio is unclear. History rewrite - rejected (2026-11-21): it changes commit hashes cited in this log; old copies stay in history.
+**Consequences:** A fresh clone needs one fetch run. CI contacts arXiv only on a cache miss. If arXiv ever serves different bytes for a pinned version, the fetch fails loudly; the pin is reviewed, never silently updated.
