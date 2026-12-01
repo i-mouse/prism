@@ -20,7 +20,7 @@
 *Each stage shows what runs today and what was tried before it. Click the image to zoom.*
 
 **Highlights**
-- Evaluation harness: 168 hand-checked claims across 16 papers, pass/fail written before each test, a CI gate and a prompt-leak check.
+- Evaluation harness: 168 hand-checked claims across 16 papers, pass/fail written before every test since October 2026, a CI gate and a prompt-leak check.
 - I caught my own scorer inflating results (79% reported vs 36% actual) and fixed it.
 - A one-call Gemini 4 baseline caught 9 vs Prism's 8 bad claims but wrongly rejected 17 vs 4 good ones, so the multi-stage pipeline stayed.
 
@@ -54,7 +54,7 @@ Tested on 12 hand-labelled papers (31 bad claims, 88 good). Since October 2026, 
 
 ## Run it
 
-**A. Reproduce the numbers offline** (no API key, no cost; needs `uv` and Python 3.13):
+**A. Re-run the CI check offline** (3-paper quick set; no API key, no cost; needs `uv` and Python 3.13):
 
 ```powershell
 cd Prism.PythonService
@@ -65,6 +65,8 @@ $env:ConnectionStrings__blobs="DefaultEndpointsProtocol=http;AccountName=test;Ac
 $env:AI_API_KEY="dummy"; $env:GROQ_API_KEY="dummy"
 uv run python -m eval.matrix_runner --source fixture
 ```
+
+Expected output: bad claims caught **5 of 16** (shown as "Refusal-family rate"), good claims confirmed **11 of 21** ("Positive hits"), good claims wrongly flagged **1 of 21** ("False rejection rate"). This is the CI regression check; the results table above comes from the 12-paper test set, which needs paid API calls.
 
 **B. Run the full app** (needs .NET 10 SDK, Docker Desktop, `uv`, Node.js 20+, a Gemini API key and a Groq API key; each paper makes paid Gemini calls):
 

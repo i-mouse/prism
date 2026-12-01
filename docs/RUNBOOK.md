@@ -24,7 +24,7 @@ This guide covers common gotchas, troubleshooting steps, and configurations for 
 
 - Rate limits depend on the API key's tier and the model, and Google changes them. Check the current limits for your key in Google AI Studio before a large run; do not rely on numbers written here.
 - Product and dev runs use the AI Studio API key (gemini-3.6-flash for extraction and audit, gemini-3.1-flash-lite as fallback). Paid eval runs use Vertex AI with the same model ids.
-- Grounding's primary model runs on Groq's free tier (8K TPM), so most grounding calls fall back to gemini-3.1-flash-lite (report section 3.8).
+- Grounding's primary model runs on Groq's free tier (8K TPM), so most grounding calls fall back to gemini-3.1-flash-lite (archived report, `docs/archive/PRISM_REPORT.md` section 3.8).
 - If you hit a 429 or a hard block, wait for the quota window to reset or move the key to a higher tier.
 
 ---
@@ -172,7 +172,7 @@ plan to come back.
    then provision into a fresh resource group.
 4. **Deploy both tracks.** `aspire deploy` for the backend, then
    `Prism.Web/deploy.ps1` for the frontend — the procedures are unchanged, see
-   README "Deployment" and `docs/archive/deployment-and-environment-architecture.md`.
+   `docs/archive/deployment-and-environment-architecture.md`.
    Do not restate them here.
 5. **Trigger migrations once.** `RUN_MIGRATIONS_ON_STARTUP` is false in the
    deployed configuration by design; a fresh database is never migrated
