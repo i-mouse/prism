@@ -3,7 +3,7 @@
 Everything here is testable in-process with no broker, DB, or live LLM.
 The two manual-upload cases (real scanned PDF, real password-protected PDF
 through the full upload flow) are intentionally NOT faked here - see
-docs/observability-and-cost-plan.md §6 for the manual test steps.
+docs/archive/observability-and-cost-plan.md §6 for the manual test steps.
 """
 import asyncio
 import os

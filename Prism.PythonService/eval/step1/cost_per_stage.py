@@ -27,7 +27,7 @@ from eval import pricing
 from eval.step1 import common, core
 from extraction.context_cache import PER_CLAIM_SECONDS
 
-RECORDED_INR_PER_PAPER = 87.0     # decisions.md / PRISM_REPORT.md: INR 1,048.40 / 12 papers (run-1 ingestion billing)
+RECORDED_INR_PER_PAPER = 87.0     # decisions.md / docs/archive/PRISM_REPORT.md: INR 1,048.40 / 12 papers (run-1 ingestion billing)
 RECORDED_NOTE = "INR 87 per paper = INR 1,048.40 / 12 papers, run-1 ingestion billing (the other recorded figure is about INR 101)"
 GATE_INR = 130.0
 RECORDED_CLAIMS = 362

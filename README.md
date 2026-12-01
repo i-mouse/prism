@@ -1,90 +1,60 @@
-# Prism
+<h1 align="center">Prism</h1>
 
-Prism checks whether a research paper's own claims are supported by the evidence in that same paper. Tools like Elicit, Consensus and Scite find and summarize papers; Prism does the reviewer's job on one paper: it flags the claims the paper's own data and text do not support.
+<p align="center">Checks whether a research paper's claims are backed by the paper's own evidence.</p>
 
-![Prism pipeline: current path vs approaches tried](docs/diagrams/prism_hero.drawio.svg)
+<p align="center">
+  <a href="https://github.com/i-mouse/prism/actions/workflows/eval.yml"><img alt="Eval Harness" src="https://github.com/i-mouse/prism/actions/workflows/eval.yml/badge.svg"></a>
+  <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue">
+  <img alt=".NET 10" src="https://img.shields.io/badge/.NET-10-512BD4?logo=dotnet&logoColor=white">
+  <img alt="Python 3.13" src="https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white">
+  <img alt="Gemini 3.6 Flash" src="https://img.shields.io/badge/Gemini-3.6_Flash-8E75B2?logo=googlegemini&logoColor=white">
+  <img alt="LangGraph" src="https://img.shields.io/badge/LangGraph-1.0-1C3C3C?logo=langchain&logoColor=white">
+  <img alt="PostgreSQL" src="https://img.shields.io/badge/PostgreSQL-4169E1?logo=postgresql&logoColor=white">
+  <img alt="React" src="https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black">
+</p>
 
-*Green: what runs today. Amber: earlier versions it replaced, or ideas parked. Red: alternatives tested and rejected (diagram as of 2026-11-10; the later table checker and the Gemini 4 Carbon tests are in the report, section 6).*
+**Status:** works end to end; accuracy is below the bar I set before testing. Runs locally. Solo portfolio project.
 
-## At a glance
+![Prism pipeline: what runs today at each stage, and the approaches tested and rejected there](docs/diagrams/prism_hero.drawio.svg)
 
-| | |
-|---|---|
-| **What it does** | Upload one paper. Prism extracts its claims, audits each one against the full paper, verifies the quoted evidence, and shows a Claim-Support Matrix with a paper-scoped chat. |
-| **Current result** | Dev Run 1 (12 papers): flagged 8 of 31 unsupported claims, wrongly flagged 4 of 88 supported ones. Release bar: at least 22/31 with at most 8/88. **Not met; no release with the current auditor.** |
-| **What is notable** | Every change is pre-registered with pass/fail marks and a spend cap before it runs; a failed mark rejects it. Each alternative was pre-registered, tested and measured this way; see the report. |
-| **Status** | Runs locally on .NET Aspire. The Azure deployment was decommissioned on 2026-09-28 to control cost; there is no live URL. Core auditor work stopped after step 4 (2026-11-18); no release with the current auditor. |
-| **Stack** | .NET 10 / ASP.NET Core, Python / FastAPI / LangGraph, Gemini 3.6 Flash, PostgreSQL, Qdrant, RabbitMQ, React. |
+*Each stage shows what runs today and what was tried before it. Click the image to zoom.*
 
-## Read the report
+**Highlights**
+- Evaluation harness: 168 hand-checked claims across 16 papers, pass/fail written before every test since October 2026, a CI gate and a prompt-leak check.
+- I caught my own scorer inflating results (79% reported vs 36% actual) and fixed it.
+- A one-call Gemini 4 baseline caught 9 vs Prism's 8 bad claims but wrongly rejected 17 vs 4 good ones, so the multi-stage pipeline stayed.
 
-The full story is in the **[engineering report](docs/PRISM_REPORT.md)**. Every fact in it is traced in the [fact sheet](docs/report/PRISM_FACTS.md).
+## Why Prism
 
-| Section | What you will find |
-|---|---|
-| [1. Summary](docs/PRISM_REPORT.md#1-summary) | The result, the gap, the main lesson, key terms |
-| [2. What Prism is and is not](docs/PRISM_REPORT.md#2-what-prism-is-and-is-not) | Outputs, shipped features, known gaps |
-| [3. Architecture and pipeline](docs/PRISM_REPORT.md#3-architecture-and-pipeline) | Every stage, what runs, what was tried at each stage and why |
-| [4. Models](docs/PRISM_REPORT.md#4-models) | Models per role, and models tested but not adopted |
-| [5. Evaluation design](docs/PRISM_REPORT.md#5-evaluation-design) | Eval sets, metrics, pre-registration and no-rescue rules |
-| [6. Every test and its result](docs/PRISM_REPORT.md#6-every-test-and-its-result) | Each test with its marks, result, verdict and cost; the 6-step path and step 4 |
-| [7. Where it fails](docs/PRISM_REPORT.md#7-where-it-fails) | The 10 auditor misses by type, 13 extraction misses, auditor attempts and verdicts |
-| [8. Current scores](docs/PRISM_REPORT.md#8-current-scores) | Dev, golden and held-out scores against the release bar (restated 2026-11-18) |
-| [9. Costs](docs/PRISM_REPORT.md#9-costs) | Cost per paper, spend per test, the 2027 price change |
-| [10. How others approach this problem](docs/PRISM_REPORT.md#10-how-others-approach-this-problem) | Related tools and benchmarks, field comparison, small checkers |
-| [11. Patterns not yet tried](docs/PRISM_REPORT.md#11-patterns-not-yet-tried) | Recorded ideas, what a v2 would need |
-| [12. Where Prism stands](docs/PRISM_REPORT.md#12-where-prism-stands) | Decision gate outcome, remaining polish, next separate projects |
-| [Appendix: Engineering state](docs/PRISM_REPORT.md#appendix-engineering-state) | Eval tooling, CI checks, branches and tags |
+Papers sometimes claim more than their data shows. [Elicit](https://elicit.com), [Consensus](https://consensus.app) and [Scite](https://scite.ai) find and summarize papers; benchmarks like [SciClaimEval](https://arxiv.org/abs/2602.07621) judge a claim only when the evidence is handed over. Prism does the reviewer's job on one whole paper: find the claims, find the evidence, judge each one, and measure both bad claims caught and good claims wrongly rejected.
 
 ## How it works
 
-1. **Upload:** the React UI sends one PDF to the ASP.NET Core API, which queues the job on RabbitMQ for the Python worker.
-2. **Extract:** Gemini 3.6 Flash pulls empirical and positioning claims from the full text.
-3. **Audit:** Gemini 3.6 Flash judges each claim against the full paper text (supported / partially supported / not supported); a structurer turns its reasoning into JSON.
-4. **Ground:** RapidFuzz plus a second LLM check verify the quoted evidence. Grounding never changes the stored audit label; when quotes fail, the claim is shown as not found in the paper.
-5. **Persist and show:** PostgreSQL and Qdrant store the results; the UI shows the Claim-Support Matrix, and a paper-scoped chat answers questions about that one paper.
+1. **Extract:** Gemini 3.6 Flash pulls the claims from the full text.
+2. **Audit:** each claim is judged against the whole paper (supported, partly supported or not supported), with quotes. The paper is cached once, which cut audit cost per claim by 66%.
+3. **Ground:** every quote is checked against the paper (fuzzy match, then an LLM judge). It can mark a claim "not found in the paper"; it never upgrades a verdict.
+4. **Show:** results go to PostgreSQL and Qdrant; the UI shows the verdict table and a chat scoped to that paper.
 
-Stage-by-stage detail: [report section 3](docs/PRISM_REPORT.md#3-architecture-and-pipeline).
+![Prism Claim-Support Matrix: each claim from the Reflexion paper with its verdict and a link to its evidence](docs/diagrams/prism-matrix.png)
 
-## Results
+*Real output on one test paper (Reflexion). Not every verdict is right; see the results below.*
 
-| Set | Date | Refusal-family | Positive hits | False rejections |
-|---|---|---|---|---|
-| **Dev** (12 papers, single full run; progress number, not the release number) | 2026-10-12 | 8/31 (26%) | not recorded | 4/88 |
-| **Golden** (3 papers, fast regression gate) | 2026-10-07 | 5/16 (31%) | 11/21 | 1/21 |
-| **Held-out** (1 paper, small sample, used 6 times) | 2026-10-07 | 1/2 | 7/10 | 0/10 |
+An Azure version (Container Apps, PostgreSQL Flexible Server, Key Vault, Managed Identity, Application Insights) ran once, then was shut down after I traced the spend to always-on containers.
 
-**Release bar:** one full 12-paper dev run with at least 22/31 refusal-family rows and at most 8/88 false rejections, stable under the auditor no-regression rule; the release number comes from one sealed-set run only. **Not met.** Details: [report section 8](docs/PRISM_REPORT.md#8-current-scores).
+## Evaluation and results
 
-**Test B baseline (Gemini 4 Carbon, one call per paper):** caught 9 vs 8, false rejections 17 vs 4, verdict Prism better. Details: [report section 6.3](docs/PRISM_REPORT.md#63-strong-model-baselines-tests-a-and-b).
+Tested on 12 hand-labelled papers (31 bad claims, 88 good). Since October 2026, every test has pass/fail marks and a spend cap committed before the run; a failed mark rejects the change.
 
-**Switched-off features:** every experimental feature in the report table is off on main (explicit audit caching is on); what each does and why it stays off: [report section 12.2](docs/PRISM_REPORT.md#122-switched-off-features).
+| Bad claims | Pulled out by the extractor | Caught by the auditor | Good claims wrongly rejected |
+|---|---|---|---|
+| 31 | 18 | 8 | 4 of 88 |
 
-## Architecture
+- **Bar set before testing:** at least 22 of 31 caught with at most 8 of 88 wrongly rejected. **Not met.**
+- **Why:** both stages lose claims. A perfect auditor would top out at 18 of 31, a perfect extractor at 21. Every auditor change tried since (more thinking, a newer model, table checks) failed its marks and stays off.
 
-![Prism architecture: local stack and decommissioned Azure design](docs/diagrams/architecture.png)
+## Run it
 
-Solid boxes run today (local, .NET Aspire). The dashed grey band is the Azure deployment design (Container Apps, PostgreSQL Flexible Server, Blob Storage, Key Vault, Managed Identity, Application Insights), built 2026-09 and decommissioned 2026-09-28 to control cost.
-
-## Quick Start (Local Dev)
-
-**Prerequisites:** .NET 10 SDK, Docker Desktop, `uv`, Node.js 20+, Google Gemini API Key, Groq API Key.
-
-1. Set keys in .NET user-secrets:
-```powershell
-cd Prism.AppHost
-dotnet user-secrets set "Parameters:GoogleApiKey" "your_key"
-dotnet user-secrets set "Parameters:GroqApiKey"   "your_key"
-dotnet user-secrets set "Parameters:rabbitmquser" "admin"
-dotnet user-secrets set "Parameters:rabbitmqpass" "any-strong-string"
-dotnet user-secrets set "Parameters:QdrantApiKey" "any-strong-string"
-```
-2. Run the stack: `dotnet run --project Prism.AppHost`. This launches the Aspire Dashboard; the Web UI is at `http://localhost:7000`.
-
-See the [Developer Runbook](docs/RUNBOOK.md) for local-dev gotchas (Postgres volume password drift, Gemini quota limits, dynamic Aspire ports, eval fixture regeneration).
-
-<details>
-<summary><b>Reproduce the golden numbers offline</b> (fixture mode, no LLM or database calls)</summary>
+**A. Re-run the CI check offline** (3-paper quick set; no API key, no cost; needs `uv` and Python 3.13):
 
 ```powershell
 cd Prism.PythonService
@@ -95,44 +65,41 @@ $env:ConnectionStrings__blobs="DefaultEndpointsProtocol=http;AccountName=test;Ac
 $env:AI_API_KEY="dummy"; $env:GROQ_API_KEY="dummy"
 uv run python -m eval.matrix_runner --source fixture
 ```
-</details>
 
-<!-- Demo video: TODO — no walkthrough recorded yet -->
+Expected output: bad claims caught **5 of 16** (shown as "Refusal-family rate"), good claims confirmed **11 of 21** ("Positive hits"), good claims wrongly flagged **1 of 21** ("False rejection rate"). This is the CI regression check; the results table above comes from the 12-paper test set, which needs paid API calls.
 
-## Repo map
+**B. Run the full app** (needs .NET 10 SDK, Docker Desktop, `uv`, Node.js 20+, a Gemini API key and a Groq API key; each paper makes paid Gemini calls):
 
-| Folder | What it is |
+```powershell
+cd Prism.AppHost
+dotnet user-secrets set "Parameters:GoogleApiKey" "your_key"
+dotnet user-secrets set "Parameters:GroqApiKey"   "your_key"
+dotnet user-secrets set "Parameters:rabbitmquser" "admin"
+dotnet user-secrets set "Parameters:rabbitmqpass" "any-strong-string"
+dotnet user-secrets set "Parameters:QdrantApiKey" "any-strong-string"
+cd ..
+dotnet run --project Prism.AppHost
+```
+
+The web UI is at `http://localhost:7000`. Setup issues: [docs/RUNBOOK.md](docs/RUNBOOK.md).
+
+## Code and docs
+
+| Path | What it is |
 |---|---|
-| `Prism.Web/` | React + TypeScript + Vite UI (upload, Claim-Support Matrix, chat) |
-| `Prism.ApiService/` | ASP.NET Core API gateway (uploads, chat stream, SignalR progress, EF Core) |
-| `Prism.ApiService.Tests/` | xUnit tests for the API gateway |
-| `Prism.AppHost/` | .NET Aspire orchestrator; starts everything locally |
-| `Prism.ServiceDefaults/` | Shared Aspire defaults (telemetry, health checks) |
-| `Prism.PythonService/` | Python worker: parse, extract, audit, ground, persist; paper chat agent; eval harness (`eval/`) |
-| `docs/` | Report, decisions log, runbook, eval sets; start at [docs/README.md](docs/README.md) |
-| `.github/` | CI: offline fixture eval (`workflows/eval.yml`) |
-| `.claude/` | Claude Code project settings (shared permission rules) and launch config |
+| [`Prism.PythonService/eval/`](Prism.PythonService/eval/) | Scorer, test runner and prompt-leak check |
+| [`Prism.PythonService/extraction/grounding.py`](Prism.PythonService/extraction/grounding.py) | Quote checking |
+| [`.github/workflows/eval.yml`](.github/workflows/eval.yml) | The CI gate |
+| [`docs/decisions.md`](docs/decisions.md) | Full lab log (long): every decision and test with its marks |
+| [`docs/`](docs/) | Label rubric, test papers and licences, runbook, archived write-ups |
 
-## Tech stack
+## What I'd do next
 
-| Layer | Technologies |
-|---|---|
-| Orchestration | .NET Aspire 13.4.6 |
-| API Gateway | ASP.NET Core (.NET 10), EF Core |
-| Worker & Agent | Python (`>=3.13`), FastAPI, LangGraph 1.0.9 |
-| LLMs | Gemini 3.6 Flash, Gemini 3.1 Flash Lite, Groq (gpt-oss-20b) |
-| Vector & Search | Qdrant, fastembed |
-| Data & Messaging | PostgreSQL, RabbitMQ, Azurite (local blob emulation) |
-| Frontend | React 19.2, TypeScript 5.9, Vite 7.3, Tailwind CSS 4.3 |
+- Read tables and figures from page images; standard PDF table tools read only 5 of 8 test tables correctly.
+- Build a fresh, never-seen test set before quoting any release number.
 
-## Documents
-
-- [Engineering report](docs/PRISM_REPORT.md): the full story.
-- [Fact sheet](docs/report/PRISM_FACTS.md): every fact in the report, traced to its source.
-- [Decisions log](docs/decisions.md): append-only record of every decision and test.
-- [Current state](docs/PRISM_REPORT.md#12-where-prism-stands): report section 12.
-- [Developer runbook](docs/RUNBOOK.md): local setup and gotchas.
+**AI use:** I used AI assistants (Claude, Claude Code, Gemini, ChatGPT) to write code and docs, and as blind second checkers on labels. I made every design decision, test rule and final label call.
 
 ## License
 
-Distributed under the MIT License. See [LICENSE](LICENSE).
+MIT. See [LICENSE](LICENSE).
