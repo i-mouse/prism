@@ -5454,3 +5454,47 @@ Money record (Nitin's billing screenshots, 2026-11-23 ~13:30 IST)
 **Decision:** Remove all 15 from HEAD (git rm --cached; local copies kept) and gitignore docs/research_papers/*.pdf. Prism.PythonService/scripts/papers_manifest.json pins arXiv id, version, file name, sha256 (same values as the existing pins) and licence. scripts/fetch_papers.py downloads arxiv.org/pdf/<id><version> one at a time with at least 3 s between requests, verifies sha256 and never overwrites a mismatched file. CI restores the PDFs from actions/cache keyed on the manifest, else fetches them, before the test steps.
 **Alternatives:** Keep the 9 CC BY papers with attribution - rejected: two rules to maintain, and the NC papers' fit with a public hiring portfolio is unclear. History rewrite - rejected (2026-11-21): it changes commit hashes cited in this log; old copies stay in history.
 **Consequences:** A fresh clone needs one fetch run. CI contacts arXiv only on a cache miss. If arXiv ever serves different bytes for a pinned version, the fetch fails loudly; the pin is reviewed, never silently updated.
+
+## README becomes the one human-facing doc; long docs move to docs/archive/ - 2026-12-01
+
+Context
+- Prism is presented, then frozen. One short README is easier to read and
+  to defend than a long report plus a fact sheet.
+
+Decision
+- README.md is rewritten as the single human-facing doc: what Prism is,
+  the problem, related work, how it works, how it was measured, results
+  and why, next steps, how to run it, and where to start in the code.
+- Moved to docs/archive/ with the same names and structure, no content
+  changed: PRISM_REPORT.md, report/PRISM_FACTS.md,
+  report/PRISM_FIELD_COMPARISON.md,
+  deployment-and-environment-architecture.md,
+  extraction-audit-grounding-architecture.md,
+  observability-and-cost-plan.md, design/.
+- Links in docs/README.md, Prism.AppHost/README.md, Prism.Web/README.md,
+  docs/RUNBOOK.md and code comments now point to docs/archive/. Old paths
+  in earlier entries of this log refer to the same name under
+  docs/archive/.
+- Not created: separate EVALUATION.md or ARCHITECTURE.md. The README
+  carries both.
+- Kept in place: decisions.md, RUNBOOK.md, LABEL_RUBRIC.md, PAPERS.md,
+  and every eval and CI folder (this log links docs/evals paths).
+- Source order on any conflict: decisions.md, then README.md. The
+  archived report's section 12 is no longer the current-state source.
+- docs/diagrams/prism_hero.drawio.svg rebuilt (light theme, as of
+  2026-12-01: audit caching, PDF table checker, Gemini 4 baseline) and
+  docs/diagrams/prism-matrix.png added (real output, Reflexion paper).
+  Both are shown in the README.
+
+Reverses
+- Replaces the earlier README setup that sent readers to PRISM_REPORT.md
+  as "the full story". The report is kept, unchanged, under docs/archive/.
+- Reverses the line in "Docs slim-down and repo map - 2026-11-23" that
+  kept design/, deployment-and-environment-architecture.md and
+  observability-and-cost-plan.md in docs/. The code comments that
+  pointed to them are updated in the same change.
+
+Unchanged
+- No product code, prompt or eval change. Prompt hash cb3272cce551.
+
+Money: INR 0.

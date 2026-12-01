@@ -173,7 +173,7 @@ export function PaperActivityView({
   // the live event carries it, but nothing persists it for the fetched-only
   // path (refresh, missed broadcast). Guessing a specific step here would
   // show a wrong one as failed; -1 makes getStatus render every row neutral
-  // instead (known limitation - see B3.7 in docs/observability-and-cost-plan.md).
+  // instead (known limitation - see B3.7 in docs/archive/observability-and-cost-plan.md).
   const failedIndex = hasFailed ? (progress?.failedStage ? STAGE_ORDER.indexOf(progress.failedStage) : -1) : -1;
   const isDone = effectiveStage === "done";
 

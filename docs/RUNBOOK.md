@@ -155,7 +155,7 @@ plan to come back.
 
 1. **Land the safety prerequisites first — before any deploy.** None of these
    need Azure, so all of them can be built and tested against the local stack
-   now. See `docs/observability-and-cost-plan.md` for the full sequence.
+   now. See `docs/archive/observability-and-cost-plan.md` for the full sequence.
    * A global daily extraction cap, so total spend has a ceiling that does not
      depend on per-user accounting being correct.
    * An inbound rate limiter on the upload, chat-stream and hub routes.
@@ -172,7 +172,7 @@ plan to come back.
    then provision into a fresh resource group.
 4. **Deploy both tracks.** `aspire deploy` for the backend, then
    `Prism.Web/deploy.ps1` for the frontend — the procedures are unchanged, see
-   README "Deployment" and `docs/deployment-and-environment-architecture.md`.
+   README "Deployment" and `docs/archive/deployment-and-environment-architecture.md`.
    Do not restate them here.
 5. **Trigger migrations once.** `RUN_MIGRATIONS_ON_STARTUP` is false in the
    deployed configuration by design; a fresh database is never migrated

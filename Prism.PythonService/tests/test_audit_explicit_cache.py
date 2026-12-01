@@ -2,7 +2,7 @@
 caching moves into the app (audit_explicit_cache, default on) - 2026-11-23").
 
 The underlying context_cache=True/False behavior of extract_claims is already covered by
-tests/test_context_cache.py (named in docs/PRISM_REPORT.md's Phase 2 report); this file only
+tests/test_context_cache.py (named in docs/archive/PRISM_REPORT.md's Phase 2 report); this file only
 covers the new setting itself and its wiring into the one production caller (main.py).
 
 No network, no LLM calls - no fake client is even needed for these two tests.
