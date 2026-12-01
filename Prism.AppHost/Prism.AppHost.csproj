@@ -1,22 +1,22 @@
-<Project Sdk="Aspire.AppHost.Sdk/13.1.0">
+<Project Sdk="Aspire.AppHost.Sdk/13.6.5">
 
   <ItemGroup>
     <ProjectReference Include="..\Prism.ApiService\Prism.ApiService.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Azure.AppContainers" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Azure.ApplicationInsights" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Python" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Qdrant" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Redis" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Azure.PostgreSQL" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="13.4.6" />
-    <PackageReference Include="Aspire.Hosting.Azure.KeyVault" Version="13.4.6" />
+    <PackageReference Include="Aspire.Hosting.AppHost" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Azure.AppContainers" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Azure.ApplicationInsights" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.JavaScript" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Python" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Qdrant" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.RabbitMQ" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Redis" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Azure.PostgreSQL" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Azure.Storage" Version="13.6.5" />
+    <PackageReference Include="Aspire.Hosting.Azure.KeyVault" Version="13.6.5" />
   </ItemGroup>
 
   <PropertyGroup>
@@ -25,6 +25,9 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <UserSecretsId>c2ee356a-3f9a-4e37-bcb8-1801240d35e9</UserSecretsId>
+    <!-- ASPIRE010: AppHost runs via dotnet run with NuGet-restored DCP/Dashboard, not the Aspire CLI bundle. See https://aka.ms/aspire/diagnostics/aspire010 -->
+    <AspireUseCliBundle>false</AspireUseCliBundle>
+    <NoWarn>$(NoWarn);ASPIRE010</NoWarn>
   </PropertyGroup>
 
 </Project>
