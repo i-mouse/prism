@@ -184,8 +184,7 @@ plan to come back.
    under a real paper, then set its size from that measurement rather than from
    the current 4.0 / 8Gi, which was chosen to stop an OOM kill and was never
    revisited. Pin the worker's maximum replicas — it is the one app container
-   that is not pinned. Delete Redis unless caching has actually been
-   implemented by then; it was provisioned and never used.
+   that is not pinned. Redis was removed on 2026-12-02: it was provisioned and never used.
 8. **Stop everything after each demo.** Stop all app containers and then verify
    each one reads `Stopped` in the portal or via `az containerapp show`.
    Stopping the UI alone leaves the expensive containers running.

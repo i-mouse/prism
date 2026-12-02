@@ -26,9 +26,6 @@ var appInsights = builder.ExecutionContext.IsPublishMode
     ? builder.AddAzureApplicationInsights("appInsights")
     : null;
 
-// Redis provisioned for future response caching — caching logic NOT yet implemented (see README Roadmap)
-var cache = builder.AddRedis("redis-cache");
-
 var geminiKey = builder.AddParameter("GoogleApiKey", secret: true);
 var groqKey = builder.AddParameter("GroqApiKey", secret: true);
 
@@ -270,7 +267,6 @@ var apiservice =     builder.AddProject<Projects.Prism_ApiService>("apiservice")
                      // "Migration strategy"). Run once manually post-deploy instead. Locally
                      // (F5) this stays "true" so the dev DB is always up to date.
                      .WithEnvironment("RUN_MIGRATIONS_ON_STARTUP", builder.ExecutionContext.IsPublishMode ? "false" : "true")
-                     .WithReference(cache)
                      .WithReference(postgres)
                      .WaitFor(postgres)
                      .WithReference(rabbitMQ)

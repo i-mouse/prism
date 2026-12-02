@@ -5498,3 +5498,36 @@ Unchanged
 - No product code, prompt or eval change. Prompt hash cb3272cce551.
 
 Money: INR 0.
+
+## Pre-video cleanup: unused Redis removed, orphan diagram removed, per-paper cost tool added; step 6 measurement fixed - 2026-12-02
+
+**Context**
+- Redis ("redis-cache") was added in AppHost.cs and passed to apiservice, but no code reads it (read-only audit 2026-12-02: no Redis client code in Prism.ApiService or Prism.PythonService). An earlier entry already records it as unused ("Redis provisioned but no caching logic implemented"), RUNBOOK said to delete it unless caching was built, and the project rules forbid Redis caching until the core works.
+- docs/diagrams/architecture.png had no references anywhere and showed out-of-date lines.
+- The step 6 marks in "Explicit audit caching moves into the app (audit_explicit_cache, default on) - 2026-11-23" include cost per paper below INR 87, but no tool computed the cost of one live paper.
+
+**Decision**
+- Remove the redis-cache resource, its reference on apiservice, and the Aspire.Hosting.Redis and Aspire.StackExchange.Redis package references. RUNBOOK now says it was removed.
+- Delete docs/diagrams/architecture.png (git history keeps it).
+- Add eval/paper_cost.py: reads one paper's structured logs (Prism.PythonService/logs/<stage>/*_<chat_id>_*.json), uses only model and token fields, prices each call with eval/pricing.py at the logged model's rates, and lists every audit call with cached tokens = 0. Calls with no usage data, and grounding calls if they are not logged there, are reported by count and not priced. Cache lifetime is not in the logs, so it adds a storage upper bound: largest audit cached-token count x maximum cache TTL (3600 s) x storage rate.
+- Step 6 measurement, fixed before the run: cost per paper = paper_cost.py compute total + storage upper bound, for the uploaded paper's chat_id. Cached tokens per audit call come from the same tool. The marks and the FAIL rule in the 2026-11-23 entry are unchanged. The AI Studio spend change for the day is recorded as a cross-check only.
+
+**Unchanged**
+- No prompt, model or eval-label change. Prompt hash cb3272cce551. Money: INR 0.
+
+## GitHub release v3.0.0 as a portfolio snapshot; reverses "Ship-honest removed" for releases only - 2026-12-02
+
+**Context**
+- "Auditor v2 T1 result, Ship-honest removed, new order (T2-R first) - 2026-10-29", Decision 1: "Prism does not release with the current auditor." The reason then was to keep working toward the release bar (T2-R next). On 2026-11-18 ("Release bar restated (unchanged)") core auditor work stopped, so the current auditor is the final one for this portfolio.
+- GitHub's Latest release is v2.0.1 (2026-09-27): Azure-era code, before the eval harness, the README rewrite and the dependency fixes. The Azure environment was decommissioned 2026-09-28. A reviewer who opens Latest gets the oldest state of the project.
+
+**Decision**
+- At the freeze, after the demo video, publish GitHub release v3.0.0 from main (tag v3.0.0, pushed on its own), marked Latest. It replaces the planned portfolio-2026-11 tag.
+- The release notes open with: local-only research prototype; it does not meet its own release bar (dev 8/31 caught vs >= 22/31; false rejections 4/88); how to run the offline CI check. Then what changed since v2.0.1, results, known limits, and the video link.
+- v2.0.1 carries a note (added 2026-12-02) that the Azure environment was decommissioned, pointing to the README.
+
+**Reverses**
+- Decision 1 of the 2026-10-29 entry and the 2026-11-18 bullet "No release with the current auditor", for GitHub releases only. Still not allowed: any claim that the auditor meets the release bar, and any deployment for users.
+
+**Unchanged**
+- Release bar: dev >= 22/31 with false rejections <= 8/88; auditor-only ceiling 18/31. No product code, prompt or eval change. Money: INR 0.
