@@ -15,6 +15,10 @@
 
 **Status:** works end to end; accuracy is below the bar I set before testing. Runs locally. Solo portfolio project.
 
+![Prism demo: clicking a claim opens its evidence](docs/images/prism-demo.gif)
+
+**Demo (1:18):**  https://www.youtube.com/watch?v=QP4G25FOCkI
+
 ![Prism pipeline: what runs today at each stage, and the approaches tested and rejected there](docs/diagrams/prism_hero.drawio.svg)
 
 *Each stage shows what runs today and what was tried before it. Click the image to zoom.*
