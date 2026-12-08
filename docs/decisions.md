@@ -5531,3 +5531,28 @@ Money: INR 0.
 
 **Unchanged**
 - Release bar: dev >= 22/31 with false rejections <= 8/88; auditor-only ceiling 18/31. No product code, prompt or eval change. Money: INR 0.
+
+## Step 6 result: explicit audit caching PASS on a new paper; caching stays on - 2026-12-08
+
+**Context**
+- Step 6 marks were pre-registered in the 2026-11-23 entry: PASS = every primary audit call has cached tokens > 0 (except after a logged cache fallback) AND no failed paper AND cost (compute + storage upper bound) < INR 87. Tag prereg/step6-caching-2026-12-03 points to 46850bb (main).
+
+**Runs**
+- 2026-12-03, local app, measured 2026-12-08 with eval/paper_cost.py.
+- Official run (first new paper after the tag): chat_id a08698c5-e376-4e35-8848-66c0b9b166aa ("Strategist" paper), 17:14-17:16 IST, 36 audit calls. Audit calls with cached_tokens = 0: none. Audit input 1,231,960 tokens, of which 1,229,292 cached (99.8%). Paper completed. Cost INR 67.01 priced calls + INR 1.71 storage upper bound = INR 68.72.
+- Second run, extra evidence only (the demo-video paper, arXiv 2305.04091v3): chat_id a7fb4487-2159-4312-9003-d5efd39d8110, 17:38-17:39 IST, 27 audit calls. Audit calls with cached_tokens = 0: none. Audit input 627,362 tokens, of which 625,239 cached (99.7%). Paper completed. Cost INR 45.15 + INR 1.16 storage upper bound = INR 46.31.
+
+**Result**
+- PASS on all three marks for the official run. The second run also passes; it does not replace the official run.
+
+**Deviation**
+- recorded openly: the tag is a lightweight tag (no tag time stored) and the GitHub activity API returned no event for its ref, so the push time before 17:14 IST cannot be verified. The tag exists on the remote at the pre-registered commit.
+
+**Measurement notes**
+- costs are list-price estimates from eval/pricing.py (2026 prices), not the billed amount. Grounding and writer logs carry no usage data. The storage figure is an upper bound (max cached tokens held for MAX_TTL_S = 1 h). pricing.py has no 2027 table; Gemini Flash list prices double on 2027-01-01, so 2027 cost is not recomputed here.
+
+**Decision**
+- audit_explicit_cache stays default True. Step 6 is closed.
+
+**Consequences**
+- caching is confirmed in the app on unseen papers. False rejections with caching on are still not measured. Next: release v3.0.0 as a portfolio snapshot (decisions.md 2026-12-02), then Prism is frozen.
